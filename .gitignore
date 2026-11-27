@@ -46,3 +46,11 @@ migrate_working_dir/
 *.private.jsonl
 
 .firebase/
+
+# --- More secrets (local secret guard, 2026-11-18) ---
+.env.*
+!.env.example
+.dev.vars
+*service-account*.json
+*.pem
+*.p12
