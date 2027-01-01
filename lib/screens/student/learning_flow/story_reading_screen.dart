@@ -91,7 +91,7 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
                   children: [
                     AppButtonSpinner(size: 16),
                     SizedBox(width: AppSpacing.sm),
-                    Flexible(child: Text('Menghasilkan cerita...')),
+                    Flexible(child: Text('Sedang membuat cerita…')),
                   ],
                 )
               : Text(state.storyContent == null ? 'Generate' : 'Generate Ulang'),
@@ -109,7 +109,7 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
             text: state.generateError!,
             tone: AppTone.error,
             action: TextButton(
-              onPressed: () => _generate(controller),
+              onPressed: state.isGenerating ? null : () => _generate(controller),
               child: const Text('Coba lagi'),
             ),
           ),
@@ -117,7 +117,14 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
       ],
     );
 
-    final page = state.storyContent == null
+    // While the AI writes (5–30 s measured, including one retry), the page
+    // itself says so — the button's spinner alone is easy to miss on a
+    // phone, where the story sheet fills the screen.
+    final page = state.isGenerating
+        ? const AppSheet(
+            child: AppLoading(label: 'Sedang membuat cerita… Biasanya 5–30 detik.'),
+          )
+        : state.storyContent == null
         ? const AppSheet(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.xl),
             child: AppStateMessage(

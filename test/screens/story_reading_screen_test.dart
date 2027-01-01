@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -111,7 +113,55 @@ Future<ProviderContainer> _pumpStoryReading(
   return container;
 }
 
+class _PendingAiWorkerService extends AiWorkerService {
+  final completer = Completer<GenerateStoryResult>();
+
+  @override
+  Future<GenerateStoryResult> generateStory({
+    required List<String> targetWords,
+    required String prompt,
+  }) => completer.future;
+}
+
 void main() {
+  testWidgets('while the AI writes, the page says so; the story replaces it', (tester) async {
+    final ai = _PendingAiWorkerService();
+    final container = ProviderContainer(
+      overrides: [
+        aiWorkerServiceProvider.overrideWithValue(ai),
+        learningSessionServiceProvider.overrideWithValue(_FakeLearningSessionService()),
+        vocabBundleServiceProvider.overrideWithValue(_FakeVocabBundleService()),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(learningFlowControllerProvider.notifier).startFlow(
+      studentId: 'student-1',
+      wordIds: ['run'],
+      sourceType: LearningSessionSourceType.targetGuru,
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: StoryReadingScreen()),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'liburan');
+    await tester.tap(find.text('Generate'));
+    await tester.pump();
+
+    expect(find.text('Sedang membuat cerita… Biasanya 5–30 detik.'), findsOneWidget);
+    expect(find.text('Sedang membuat cerita…'), findsOneWidget); // button label
+    expect(find.text('Cerita akan muncul di sini'), findsNothing);
+
+    ai.completer.complete(
+      const GenerateStoryResult(story: 'I [[run|ran]] today.', translation: 'T'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Sedang membuat cerita… Biasanya 5–30 detik.'), findsNothing);
+    expect(find.textContaining('I ran today.', findRichText: true), findsOneWidget);
+  });
+
   testWidgets('Generate with an empty title explains why, and typing clears it', (tester) async {
     var calls = 0;
     final ai = _FakeAiWorkerService()
