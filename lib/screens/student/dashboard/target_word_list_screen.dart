@@ -10,6 +10,7 @@ import '../../../theme/theme.dart';
 import '../../../widgets/app_feedback.dart';
 import '../../../widgets/app_layout.dart';
 import '../learning_flow/story_reading_screen.dart';
+import '../vocab_browser/vocab_browser_screen.dart';
 import '../vocab_browser/word_detail_screen.dart';
 
 /// "Target Kata Hari Ini" → tap → this list (`DESIGN_REFERENCE.md` §5.1:
@@ -62,18 +63,28 @@ class _TargetWordListBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final offer = research;
     if (offer != null && offer.completed) {
-      return const AppStateMessage(
+      return AppStateMessage(
         icon: Icons.check_circle_outline,
         title: 'Sesi riset ini sudah selesai.',
         body: 'Terima kasih. Peneliti akan memberi tahu sesi berikutnya.',
+        action: FilledButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Kembali ke Belajar'),
+        ),
       );
     }
     if (entries.isEmpty) {
       // DESIGN_REFERENCE.md §5.8: "Guru belum men-set target kata".
-      return const AppStateMessage(
+      return AppStateMessage(
         icon: Icons.track_changes,
         title: 'Belum ada target kata dari guru.',
-        body: 'Coba jelajahi kosakata sendiri lewat menu Level.',
+        body: 'Pilih sendiri kata yang ingin kamu pelajari.',
+        action: FilledButton(
+          onPressed: () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const VocabBrowserScreen()),
+          ),
+          child: const Text('Pilih Kata Sendiri'),
+        ),
       );
     }
 

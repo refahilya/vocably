@@ -376,7 +376,8 @@ tersendiri (§6), dengan desain di §3.3.
 - **Hasil:** ikon centang dalam lingkaran, "Terima kasih. Jawabanmu sudah tersimpan.", dan
   "Level kamu: **B1**" — tanpa skor, persentase, benar/salah, atau penanda.
   Tombol "Ulangi tes" hanya untuk tes ulang belajar yang sedang dibuka;
-  bila belum boleh, teks kecil kapan bisa diulang.
+  bila belum boleh, teks kecil kapan bisa diulang. Tombol utama "Kembali ke
+  Belajar" menutup tes.
 
 ### 5.3 Badge Mastery (mastered / difficult) pada Chip & Card Kata
 
@@ -547,7 +548,7 @@ layar kosong atau spinner yang menggantung:
 | Kondisi | Tampilan |
 |---|---|
 | Level C2 (atau level mana pun) tidak punya kata | Ilustrasi ringan + "Belum ada kata di level ini" + saran memilih level lain |
-| Guru belum men-set target kata | "Belum ada target kata dari guru" + saran menjelajah level sendiri |
+| Guru belum men-set target kata | "Belum ada target kata dari guru" + tombol "Pilih Kata Sendiri" ke Jelajah Kosakata |
 | Riwayat masih kosong | "Belum ada kata yang dipelajari" + CTA mulai belajar |
 | Filter "difficult" tidak menghasilkan apa-apa | "Tidak ada kata yang perlu diulang" (nada positif, ini kabar baik) |
 | DictionaryAPI tidak punya entri / gagal | POS & terjemahan Indonesia **tetap tampil** (datanya dari bank kosakata sendiri); bagian definisi Inggris & contoh kalimat diganti teks redup "Definisi bahasa Inggris tidak tersedia untuk kata ini". Bukan error screen |

@@ -131,6 +131,17 @@ void main() {
       expect(find.text('Belum ada target kata dari guru'), findsOneWidget);
     });
 
+    testWidgets('with no target words, the list offers a way to pick words', (tester) async {
+      await _pumpDashboard(tester, profile: _studentProfile);
+      await tester.tap(find.text('Target Kata Hari Ini'));
+      await tester.pumpAndSettle();
+      expect(find.text('Belum ada target kata dari guru.'), findsOneWidget);
+      await tester.tap(find.text('Pilih Kata Sendiri'));
+      await tester.pumpAndSettle();
+      expect(find.byType(VocabBrowserScreen), findsOneWidget);
+      expect(find.byType(TargetWordListScreen), findsNothing);
+    });
+
     testWidgets('shows the word count when target sets resolve to entries', (
       tester,
     ) async {
@@ -725,6 +736,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Sesi riset ini sudah selesai.'), findsOneWidget);
       expect(find.text('📖 Belajar Kata Ini dengan Cerita'), findsNothing);
+      await tester.tap(find.text('Kembali ke Belajar'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TargetWordListScreen), findsNothing);
     });
 
     testWidgets('no card for a student the researcher did not mark present', (tester) async {

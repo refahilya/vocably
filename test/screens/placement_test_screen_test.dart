@@ -160,6 +160,7 @@ void main() {
     await tap(tester, find.widgetWithText(FilledButton, 'Kirim'));
     expect(find.text('Terima kasih. Jawabanmu sudah tersimpan.'), findsOneWidget);
     expect(find.text('Level kamu: B1', findRichText: true), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Kembali ke Belajar'), findsOneWidget);
     expect(find.textContaining('/10'), findsNothing);
     expect(find.textContaining('skor'), findsNothing);
     expect(service.attempts.values.single.status, PlacementAttemptStatus.scored);

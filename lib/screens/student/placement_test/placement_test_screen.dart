@@ -460,6 +460,10 @@ class _ResultView extends StatelessWidget {
       body: research
           ? 'Level ini dipakai untuk menyesuaikan kata yang kamu pelajari. Peneliti akan menjelaskan langkah berikutnya.'
           : 'Level ini dipakai untuk menyesuaikan kata yang kamu pelajari.',
+      // The test is always pushed above the dashboard, so closing it is the
+      // way back.
+      actionLabel: 'Kembali ke Belajar',
+      onAction: () => Navigator.of(context).pop(),
       footer: Column(
         children: [
           _LevelLine(level: result.resultLevel),
