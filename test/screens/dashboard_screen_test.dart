@@ -371,7 +371,7 @@ void main() {
 
       await tester.tap(ladder('B1'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('POS'));
+      await tester.tap(find.text('Jenis Kata'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('C1'));
       await tester.pumpAndSettle();
@@ -422,7 +422,7 @@ void main() {
 
       await tester.tap(ladder('B1'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('POS'));
+      await tester.tap(find.text('Jenis Kata'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('C1'));
       await tester.pumpAndSettle();

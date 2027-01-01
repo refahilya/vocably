@@ -33,20 +33,34 @@ class LearningCartScreen extends ConsumerWidget {
           ? const _EmptyCart()
           : AppContent(
               maxWidth: AppContentWidth.list,
-              child: AppResponsiveList(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                itemCount: items.length,
-                minItemWidth: 340,
-                maxColumns: 2,
-                gap: AppSpacing.sm,
-                itemBuilder: (context, index) {
-                  final entry = items[index];
-                  return _CartItemTile(
-                    entry: entry,
-                    onRemove: () =>
-                        ref.read(learningCartProvider.notifier).remove(entry.word),
-                  );
-                },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: AppSpacing.md),
+                    child: Text(
+                      'Periksa kata pilihanmu (paling banyak $kLearningCartMaxWords), lalu tekan tombol di bawah untuk mulai belajar.',
+                      style: AppTextStyles.caption,
+                    ),
+                  ),
+                  Expanded(
+                    child: AppResponsiveList(
+                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                      itemCount: items.length,
+                      minItemWidth: 340,
+                      maxColumns: 2,
+                      gap: AppSpacing.sm,
+                      itemBuilder: (context, index) {
+                        final entry = items[index];
+                        return _CartItemTile(
+                          entry: entry,
+                          onRemove: () =>
+                              ref.read(learningCartProvider.notifier).remove(entry.word),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
       bottomNavigationBar: AppBottomBar(

@@ -175,21 +175,31 @@ class _PerKataTab extends ConsumerWidget {
             AppContent(
               maxWidth: AppContentWidth.list,
               vertical: AppSpacing.md,
-              child: SegmentedButton<HistoryMasteryFilter>(
-                segments: const [
-                  ButtonSegment(value: HistoryMasteryFilter.all, label: Text('Semua')),
-                  ButtonSegment(
-                    value: HistoryMasteryFilter.mastered,
-                    label: Text('Mastered'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Pilih Perlu Diulang untuk belajar lagi kata yang masih sulit.',
+                    style: AppTextStyles.caption,
                   ),
-                  ButtonSegment(
-                    value: HistoryMasteryFilter.difficult,
-                    label: Text('Difficult'),
+                  const SizedBox(height: AppSpacing.sm),
+                  SegmentedButton<HistoryMasteryFilter>(
+                    segments: const [
+                      ButtonSegment(value: HistoryMasteryFilter.all, label: Text('Semua')),
+                      ButtonSegment(
+                        value: HistoryMasteryFilter.mastered,
+                        label: Text('Dikuasai'),
+                      ),
+                      ButtonSegment(
+                        value: HistoryMasteryFilter.difficult,
+                        label: Text('Perlu Diulang'),
+                      ),
+                    ],
+                    selected: {filter},
+                    onSelectionChanged: (selection) =>
+                        ref.read(historyFilterProvider.notifier).select(selection.first),
                   ),
                 ],
-                selected: {filter},
-                onSelectionChanged: (selection) =>
-                    ref.read(historyFilterProvider.notifier).select(selection.first),
               ),
             ),
             Expanded(

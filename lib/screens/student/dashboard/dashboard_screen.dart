@@ -38,6 +38,11 @@ class DashboardScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('Halo, ${profile.name}', style: AppTextStyles.pageTitle),
+          const SizedBox(height: AppSpacing.xs),
+          const Text(
+            'Ketuk Target Kata Hari Ini untuk mulai belajar, atau ketuk satu level untuk memilih kata sendiri.',
+            style: AppTextStyles.caption,
+          ),
           const SizedBox(height: AppSpacing.md),
           _ResearchSessionCards(studentId: profile.uid),
           LayoutBuilder(

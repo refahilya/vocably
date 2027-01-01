@@ -156,6 +156,16 @@ class _CowriteScreenState extends ConsumerState<CowriteScreen> {
               ),
               children: [
                 if (short) ...header,
+                // The instruction scrolls away with the chat, so on a phone
+                // it does not take room from the conversation.
+                const AppContent(
+                  maxWidth: AppContentWidth.chat,
+                  vertical: AppSpacing.xs,
+                  child: Text(
+                    'Lanjutkan cerita dengan kalimat bahasa Inggris. Pakai semua kata di atas.',
+                    style: AppTextStyles.caption,
+                  ),
+                ),
                 for (final turn in state.cowriteTranscript)
                   AppContent(
                     maxWidth: AppContentWidth.chat,

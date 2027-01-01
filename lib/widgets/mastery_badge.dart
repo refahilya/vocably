@@ -26,7 +26,7 @@ class MasteryBadge extends StatelessWidget {
     if (color == null) return const SizedBox.shrink();
 
     return Semantics(
-      label: masteryStatus == MasteryStatus.mastered ? 'Mastered' : 'Difficult',
+      label: masteryStatus == MasteryStatus.mastered ? 'Dikuasai' : 'Perlu diulang',
       child: Container(
         width: 11,
         height: 11,

@@ -196,7 +196,7 @@ void main() {
         expect(find.text('run'), findsOneWidget);
         expect(find.text('souvenir'), findsOneWidget);
 
-        await tester.tap(find.text('Difficult'));
+        await tester.tap(find.text('Perlu Diulang'));
         await tester.pumpAndSettle();
 
         expect(find.text('souvenir'), findsOneWidget);
@@ -243,7 +243,7 @@ void main() {
           bundleService: bundleService,
         );
 
-        await tester.tap(find.text('Difficult'));
+        await tester.tap(find.text('Perlu Diulang'));
         await tester.pumpAndSettle();
 
         expect(find.text('Tidak ada kata yang perlu diulang'), findsOneWidget);
@@ -296,7 +296,7 @@ void main() {
         sessionService: sessionService,
         bundleService: bundleService,
       );
-      await tester.tap(find.text('Difficult'));
+      await tester.tap(find.text('Perlu Diulang'));
       await tester.pumpAndSettle();
       return ProviderScope.containerOf(tester.element(find.byType(HistoryScreen)));
     }
@@ -426,11 +426,11 @@ void main() {
       expect(find.textContaining('Pelajari Kembali'), findsNothing);
       expect(find.text('run'), findsOneWidget);
 
-      await tester.tap(find.text('Mastered'));
+      await tester.tap(find.text('Dikuasai'));
       await tester.pumpAndSettle();
       expect(find.byType(CheckboxListTile), findsNothing);
 
-      await tester.tap(find.text('Difficult'));
+      await tester.tap(find.text('Perlu Diulang'));
       await tester.pumpAndSettle();
       expect(isChecked(tester, 'attack'), isTrue);
       expect(find.text('1 kata dipilih'), findsOneWidget);
@@ -467,7 +467,7 @@ void main() {
         expect(sessionService.fetchCalls, greaterThan(sessionFetchesBefore));
         await tester.tap(find.text('Per Kata'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Difficult'));
+        await tester.tap(find.text('Perlu Diulang'));
         await tester.pumpAndSettle();
 
         expect(find.text('souvenir'), findsNothing);

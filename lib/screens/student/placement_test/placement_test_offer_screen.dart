@@ -68,9 +68,9 @@ class PlacementTestOfferScreen extends ConsumerWidget {
                   const Text('Tes Penempatan', style: AppTextStyles.pageTitle),
                   const SizedBox(height: AppSpacing.sm),
                   const Text(
-                    'Ingin mengerjakan tes penempatan untuk menentukan level '
-                    'CEFR awalmu? Tes ini opsional, dan kamu selalu bisa '
-                    'mengambilnya nanti lewat menu Level.',
+                    'Tes ini menentukan level kosakatamu (A1 sampai C1). '
+                    'Boleh dikerjakan sekarang atau nanti lewat kartu Level '
+                    'di halaman Belajar.',
                     style: AppTextStyles.body,
                   ),
                   if (promptState.hasError && !isSubmitting) ...[

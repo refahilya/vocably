@@ -64,7 +64,7 @@ class _ClozeTestScreenState extends ConsumerState<ClozeTestScreen> {
     final options = _resolveOptions(state.wordIds);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cloze Test')),
+      appBar: AppBar(title: const Text('Isi Kata yang Hilang')),
       body: Column(
         children: [
           const StepperHeader(activeIndex: 1),
@@ -75,7 +75,7 @@ class _ClozeTestScreenState extends ConsumerState<ClozeTestScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const AppNotice(
-                    text: 'Pilih kata yang tepat untuk setiap bagian yang kosong.',
+                    text: 'Pilih kata yang tepat untuk setiap bagian kosong, lalu tekan Periksa Jawaban.',
                     tone: AppTone.info,
                   ),
                   // Above the story, so a phone shows it without scrolling.
@@ -141,7 +141,7 @@ class _ClozeTestScreenState extends ConsumerState<ClozeTestScreen> {
                   )
                 : FilledButton(
                     onPressed: allAnswered ? controller.submitCloze : null,
-                    child: const Text('Submit'),
+                    child: const Text('Periksa Jawaban'),
                   ),
           ),
         ],

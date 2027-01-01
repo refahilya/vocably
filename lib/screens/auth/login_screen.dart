@@ -44,13 +44,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         'user-not-found' ||
         'wrong-password' ||
         'invalid-credential' => 'Email atau password salah.',
-        'invalid-email' => 'Format email tidak valid.',
+        'invalid-email' => 'Email belum benar. Contoh: nama@gmail.com',
         'too-many-requests' => 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.',
         'network-request-failed' => 'Tidak ada koneksi internet. Periksa koneksi, lalu coba lagi.',
-        _ => 'Gagal masuk. Silakan coba lagi.',
+        _ => 'Gagal masuk. Coba lagi.',
       };
     }
-    return 'Gagal masuk. Silakan coba lagi.';
+    return 'Gagal masuk. Coba lagi.';
   }
 
   @override
@@ -59,6 +59,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return AppAuthScaffold(
       title: 'Masuk',
+      subtitle: 'Masuk dengan email dan password yang kamu pakai saat daftar.',
       child: Form(
         key: _formKey,
         child: AutofillGroup(

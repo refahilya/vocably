@@ -45,6 +45,12 @@ Prinsip yang mengikat semua layar:
 - **Teks untuk dibaca memakai serif, teks antarmuka memakai sans.**
 - **Layar tes tetap netral.** Semua opsi tampil sama sampai dipilih, termasuk
   "Saya tidak tahu"; tidak ada warna atau urutan yang mengarahkan jawaban.
+- **Teks antarmuka siswa: bahasa Indonesia sederhana, satu baris petunjuk per
+  layar.** Label tombol dan filter tanpa istilah Inggris atau teknis (mis.
+  "Buat Cerita", bukan "Generate"; "Jenis Kata", bukan "POS"). Tiap layar
+  siswa punya satu kalimat petunjuk yang menyebut langkah berikutnya. Teks
+  petunjuk instrumen (Placement Test, Pre/Post-Test) mengikuti dokumen
+  peneliti dan tidak diubah lewat aturan ini.
 
 ## 1. Palet Warna
 
@@ -96,7 +102,7 @@ Judul kata di kartu detail tetap huruf besar semua (mis. "SOUVENIR").
 
 ### 3.1 Stepper 3-fase (dipakai di semua layar Storyfier flow)
 Menyambung app bar navy pada layar Baca Cerita, Cloze Test, Tulis Bersama AI:
-`1 Membaca — 2 Cloze Test — 3 Co-Write`. Step aktif = lingkaran stabilo dengan
+`1 Membaca — 2 Isi Kata — 3 Menulis`. Step aktif = lingkaran stabilo dengan
 nomor + label bold, step selesai = lingkaran putih dengan centang, step belum =
 outline pucat, dan penghubung yang sudah dilewati berwarna stabilo. Di lebar
 sempit barisnya mengecil utuh, jadi ketiga label selalu terbaca. **Jadikan satu
@@ -161,7 +167,7 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   - Di bawah: tombol **"Pelajari Kembali (N kata)"** (`FilledButton` solid
     navy, full-width), nonaktif dengan label "Pelajari Kembali" bila belum
     ada yang dipilih.
-  - Filter Semua/Mastered tetap berupa daftar biasa tanpa checkbox. Bila
+  - Filter Semua/Dikuasai tetap berupa daftar biasa tanpa checkbox. Bila
     tidak ada kata difficult, hanya pesan "Tidak ada kata yang perlu
     diulang" yang tampil, tanpa kontrol pilihan.
 
@@ -175,16 +181,18 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   jadi bisa dirender ulang tanpa panggilan AI).
 
 ### 3.4 Baca Cerita (Story reading)
-- Input judul cerita (text field dengan ikon pensil) + tombol "Generate"
-  (berubah jadi disabled/loading state "Menghasilkan cerita..." dengan
-  spinner titik saat proses).
+- Petunjuk satu baris di atas input: "Tulis tema cerita, tekan Buat Cerita,
+  lalu baca. Ketuk kata yang ditandai untuk melihat artinya."
+- Input "Tema cerita" (text field dengan ikon pensil) + tombol "Buat Cerita"
+  ("Buat Ulang" setelah ada cerita), yang berubah jadi disabled/loading state
+  "Sedang membuat cerita…" dengan spinner saat proses.
   - **Catatan arsitektur:** generate lewat proxy Cloudflare Worker sebelum
     sampai ke ChatGPT API, jadi total waktu tunggu bisa sedikit lebih lama
     daripada panggilan langsung. Kalau memungkinkan, pertimbangkan
     menampilkan cerita secara bertahap (streaming) begitu teksnya mulai
     datang — bukan perubahan wajib untuk skripsi, tapi menghindari kesan
     "macet" kalau koneksi sekolah lambat.
-- Input judul + "Generate" ada di atas cerita pada HP, dan di panel samping pada
+- Input tema + "Buat Cerita" ada di atas cerita pada HP, dan di panel samping pada
   lebar ≥ 900 px, jadi lembar cerita tetap jadi pusat halaman. Sebelum ada
   cerita, lembar itu berisi petunjuk "Cerita akan muncul di sini".
 - Setelah generate: judul story ditampilkan sebagai heading, isi cerita (serif,
@@ -197,10 +205,10 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   penanda mentah ke siswa — selalu strip dulu. Detail di `DATA_MODEL.md` §4.
 - Toggle terjemahan cerita: tombol outline "Terjemahan" di bawah cerita, di
   dalam lembar yang sama.
-- **Generate ulang:** siswa bisa mengubah judul dan menekan "Generate" lagi
+- **Generate ulang:** siswa bisa mengubah tema dan menekan "Buat Ulang"
   berkali-kali — tiap generate ulang **menimpa** tampilan cerita sebelumnya
   di layar yang sama (bukan menambah cerita baru di bawahnya). Tombol
-  "Generate" tetap aktif selama siswa belum menekan "Selanjutnya". Cerita
+  "Buat Ulang" tetap aktif selama siswa belum menekan "Selanjutnya". Cerita
   yang sedang tampil **persis saat** "Selanjutnya" ditekan itulah yang jadi
   cerita resmi sesi ini.
 - Bar bawah menempel: tombol solid navy "Selanjutnya →", penuh selebar layar di
@@ -210,6 +218,7 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   lagi" — jangan layar kosong dan jangan pesan error mentah.
 
 ### 3.5 Cloze Test
+- Judul app bar untuk siswa: "Isi Kata yang Hilang".
 - Instruksi singkat di notice biru muda atas.
 - Paragraf cerita dengan blank berupa **dropdown inline** (border rounded,
   warna netral sebelum dijawab), dengan jarak baris yang memberi ruang untuknya.
@@ -226,7 +235,7 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   di **atas** cerita, supaya terlihat tanpa menggulir di HP.
 - Dropdown terbuka menampilkan daftar pilihan kata target sebagai list polos
   (bukan dropdown native OS — custom styled).
-- Bar bawah: "Submit" (nonaktif sampai semua blank terisi), lalu "Selanjutnya →"
+- Bar bawah: "Periksa Jawaban" (nonaktif sampai semua blank terisi), lalu "Selanjutnya →"
   setelah submit.
 
 ### 3.6 Tulis Bersama AI (Co-write)
@@ -509,12 +518,12 @@ selama sesi (kalau siswa kembali dari card detail, modenya tidak reset).
   filter jalan di memori, hasilnya instan.
 
 **Mode "Tema"**
-- Dropdown "Pilih Topik" seperti §3.2, lalu grid wrap chip kata untuk topik
+- Dropdown "Pilih Tema" seperti §3.2, lalu grid wrap chip kata untuk topik
   itu.
 - **Satu kata bisa muncul di beberapa topik** — itu memang perilaku yang
   diinginkan, bukan duplikasi yang perlu disembunyikan.
 
-**Mode "POS"**
+**Mode "Jenis Kata"** (POS)
 - Kelompok per part of speech (noun, verb, adjective, …), tiap kelompok
   punya header dengan badge POS berwarna (warna badge sama dengan yang
   dipakai di card detail §3.2 — konsistensi warna POS penting supaya siswa

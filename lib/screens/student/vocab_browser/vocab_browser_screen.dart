@@ -67,6 +67,14 @@ class _VocabBrowserScreenState extends ConsumerState<VocabBrowserScreen> {
     final filters = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // A phone held sideways has no height to spare for it.
+        if (!isShortWindow(context)) ...[
+          const Text(
+            'Pilih level, lalu ketuk tanda + pada kata untuk memasukkannya ke keranjang.',
+            style: AppTextStyles.caption,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         _LevelSelector(
           filterProvider: filterProvider,
           selected: filter.cefrLevel,
@@ -186,7 +194,7 @@ class _ModeSelector extends ConsumerWidget {
           label: Text('Abjad'),
         ),
         ButtonSegment(value: VocabBrowseMode.topic, label: Text('Tema')),
-        ButtonSegment(value: VocabBrowseMode.pos, label: Text('POS')),
+        ButtonSegment(value: VocabBrowseMode.pos, label: Text('Jenis Kata')),
       ],
       selected: {selected},
       onSelectionChanged: (newSelection) {
@@ -284,7 +292,7 @@ class _LevelContentState extends ConsumerState<_LevelContent> {
     if (allEntries.isEmpty) {
       return const _EmptyState(
         message: 'Belum ada kata di level ini.',
-        suggestion: 'Coba pilih level CEFR lain.',
+        suggestion: 'Coba pilih level lain.',
       );
     }
 
@@ -296,14 +304,14 @@ class _LevelContentState extends ConsumerState<_LevelContent> {
       children: [
         if (filter.mode == VocabBrowseMode.topic)
           _ValueDropdown(
-            label: 'Pilih Topik',
+            label: 'Pilih Tema',
             value: filter.selectedTopic,
             options: _distinctTopics(),
             onChanged: filterNotifier.selectTopic,
           ),
         if (filter.mode == VocabBrowseMode.pos)
           _ValueDropdown(
-            label: 'Pilih POS',
+            label: 'Pilih Jenis Kata',
             value: filter.selectedPos,
             options: _distinctPosValues(),
             onChanged: filterNotifier.selectPos,
@@ -314,7 +322,7 @@ class _LevelContentState extends ConsumerState<_LevelContent> {
           child: filtered.isEmpty
               ? const _EmptyState(
                   message: 'Tidak ada kata yang cocok dengan filter ini.',
-                  suggestion: 'Coba pilih topik atau POS lain.',
+                  suggestion: 'Coba pilih tema atau jenis kata lain.',
                 )
               : AppResponsiveList(
                   itemCount: paged.items.length,

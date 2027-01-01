@@ -54,13 +54,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     if (error is FirebaseAuthException) {
       return switch (error.code) {
         'email-already-in-use' => 'Email ini sudah terdaftar.',
-        'invalid-email' => 'Format email tidak valid.',
+        'invalid-email' => 'Email belum benar. Contoh: nama@gmail.com',
         'weak-password' => 'Password terlalu lemah (minimal 6 karakter).',
         'network-request-failed' => 'Tidak ada koneksi internet. Periksa koneksi, lalu coba lagi.',
-        _ => 'Gagal mendaftar. Silakan coba lagi.',
+        _ => 'Gagal mendaftar. Coba lagi.',
       };
     }
-    return 'Gagal mendaftar. Silakan coba lagi.';
+    return 'Gagal mendaftar. Coba lagi.';
   }
 
   @override
@@ -69,6 +69,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
     return AppAuthScaffold(
       title: 'Daftar',
+      subtitle: 'Isi nama, email, dan password. Siswa tidak perlu menyalakan Daftar sebagai Guru.',
       child: Form(
         key: _formKey,
         child: AutofillGroup(

@@ -267,7 +267,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Halaman 2 dari 3'), findsOneWidget);
 
-        await tester.tap(find.text('POS'));
+        await tester.tap(find.text('Jenis Kata'));
         await tester.pumpAndSettle();
 
         expect(find.text('Halaman 1 dari 3'), findsOneWidget);

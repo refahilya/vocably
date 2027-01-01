@@ -67,6 +67,11 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
     final composer = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const AppNotice(
+          text: 'Tulis tema cerita, tekan Buat Cerita, lalu baca. Ketuk kata yang ditandai untuk melihat artinya.',
+          tone: AppTone.info,
+        ),
+        const SizedBox(height: AppSpacing.md),
         TextField(
           controller: _titleController,
           enabled: !state.isGenerating,
@@ -74,10 +79,10 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
             if (_titleMissing) setState(() => _titleMissing = false);
           },
           decoration: InputDecoration(
-            labelText: 'Judul / konteks cerita',
+            labelText: 'Tema cerita',
             hintText: 'mis. liburan',
             prefixIcon: const Icon(Icons.edit_outlined),
-            errorText: _titleMissing ? 'Tulis judul cerita dulu, mis. liburan.' : null,
+            errorText: _titleMissing ? 'Tulis tema cerita dulu, mis. liburan.' : null,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -94,12 +99,12 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
                     Flexible(child: Text('Sedang membuat cerita…')),
                   ],
                 )
-              : Text(state.storyContent == null ? 'Generate' : 'Generate Ulang'),
+              : Text(state.storyContent == null ? 'Buat Cerita' : 'Buat Ulang'),
         ),
         if (isStoryLocked) ...[
           const SizedBox(height: AppSpacing.sm),
           const AppNotice(
-            text: 'Cerita sudah dikunci dan tidak dapat diubah lagi.',
+            text: 'Cerita ini sudah dipakai dan tidak bisa diganti lagi.',
             tone: AppTone.neutral,
           ),
         ],
@@ -130,7 +135,7 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
             child: AppStateMessage(
               icon: Icons.auto_stories_outlined,
               title: 'Cerita akan muncul di sini',
-              body: 'Tulis judul atau konteks, lalu tekan Generate.',
+              body: 'Tulis tema cerita, lalu tekan Buat Cerita.',
             ),
           )
         : AppSheet(

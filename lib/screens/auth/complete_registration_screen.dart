@@ -72,7 +72,7 @@ class _CompleteRegistrationScreenState
               const Padding(
                 padding: EdgeInsets.only(bottom: AppSpacing.smd),
                 child: AppNotice(
-                  text: 'Gagal menyimpan profil. Silakan coba lagi.',
+                  text: 'Gagal menyimpan profil. Coba lagi.',
                   tone: AppTone.error,
                 ),
               ),

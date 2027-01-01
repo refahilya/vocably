@@ -466,7 +466,7 @@ class LearningFlowController extends _$LearningFlowController {
     } catch (error, stackTrace) {
       debugPrint('LearningFlowController.advanceToClozeTest failed: $error\n$stackTrace');
       state = state.copyWith(
-        advanceToClozeError: 'Gagal melanjutkan ke Cloze Test. Coba lagi.',
+        advanceToClozeError: 'Gagal lanjut ke langkah berikutnya. Coba lagi.',
       );
     }
   }
@@ -526,7 +526,7 @@ class LearningFlowController extends _$LearningFlowController {
     } catch (error, stackTrace) {
       debugPrint('LearningFlowController.confirmClozeAndAdvance failed: $error\n$stackTrace');
       state = state.copyWith(
-        clozeSubmitError: 'Gagal menyimpan hasil Cloze Test. Coba lagi.',
+        clozeSubmitError: 'Gagal menyimpan jawabanmu. Coba lagi.',
       );
     }
   }

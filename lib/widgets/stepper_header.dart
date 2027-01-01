@@ -21,7 +21,7 @@ class StepperHeader extends StatelessWidget {
   /// bold); steps after render as upcoming (pale outline).
   final int activeIndex;
 
-  static const _labels = ['Membaca', 'Cloze Test', 'Co-Write'];
+  static const _labels = ['Membaca', 'Isi Kata', 'Menulis'];
 
   /// Below this width the connectors stop stretching and the row may scale.
   static const double _compactWidth = 420;

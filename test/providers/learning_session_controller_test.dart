@@ -598,7 +598,7 @@ void main() {
 
         await controller().advanceToClozeTest();
 
-        expect(state().advanceToClozeError, 'Gagal melanjutkan ke Cloze Test. Coba lagi.');
+        expect(state().advanceToClozeError, 'Gagal lanjut ke langkah berikutnya. Coba lagi.');
         expect(state().currentPhase, LearningSessionPhase.membaca); // never advanced
         expect(state().storyContent, isNotNull); // the valid story is untouched
       },
@@ -707,7 +707,7 @@ void main() {
         await controller().confirmClozeAndAdvance(segments);
 
         expect(fakeSessionService.recordClozeResultCalls, hasLength(1)); // this DID succeed
-        expect(state().clozeSubmitError, 'Gagal menyimpan hasil Cloze Test. Coba lagi.');
+        expect(state().clozeSubmitError, 'Gagal menyimpan jawabanmu. Coba lagi.');
         expect(state().clozeTestResult, isNull);
         expect(state().currentPhase, LearningSessionPhase.clozeTest); // never advanced
       },

@@ -332,7 +332,7 @@ keduanya dibutuhkan:
   - Kata yang tidak ditemukan di bundle kosakata tetap tampil dengan ID
     mentahnya dan tetap bisa dipilih.
   - Pilihan bertahan selama siswa masih di Riwayat (termasuk saat pindah
-    filter Semua/Mastered/Difficult atau tab, dan saat kembali dari sesi
+    filter Semua/Dikuasai/Perlu Diulang atau tab, dan saat kembali dari sesi
     belajar), lalu hilang ketika siswa meninggalkan Riwayat.
   - Yang dikirim ke sesi hanya kata yang **masih** berlabel `difficult`
     menurut data terbaru: kata yang sudah jadi `mastered` otomatis keluar
@@ -609,7 +609,7 @@ persis** — yang membedakan cuma asal daftar kata targetnya:
   penanda `[[kataTarget|bentukTerpakai]]` tetap wajib ditegakkan penuh.
 - Toggle untuk menampilkan/menyembunyikan terjemahan cerita.
 - **Siswa boleh generate ulang berkali-kali** dengan judul berbeda-beda
-  (tombol "Generate" bisa diklik ulang). Setiap generate ulang **menimpa**
+  (tombol "Buat Ulang" bisa diklik ulang). Setiap generate ulang **menimpa**
   hasil generate sebelumnya di layar yang sama — cerita sebelumnya (mis.
   Story A, B) yang sudah ditinggalkan **tidak dianggap** sebagai cerita yang
   dipelajari/bagian resmi sesi ini.

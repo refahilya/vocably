@@ -147,7 +147,7 @@ void main() {
     );
 
     await tester.enterText(find.byType(TextField), 'liburan');
-    await tester.tap(find.text('Generate'));
+    await tester.tap(find.text('Buat Cerita'));
     await tester.pump();
 
     expect(find.text('Sedang membuat cerita… Biasanya 5–30 detik.'), findsOneWidget);
@@ -171,14 +171,14 @@ void main() {
       };
     await _pumpStoryReading(tester, aiWorkerService: ai);
 
-    await tester.tap(find.text('Generate'));
+    await tester.tap(find.text('Buat Cerita'));
     await tester.pumpAndSettle();
-    expect(find.text('Tulis judul cerita dulu, mis. liburan.'), findsOneWidget);
+    expect(find.text('Tulis tema cerita dulu, mis. liburan.'), findsOneWidget);
     expect(calls, 0);
 
     await tester.enterText(find.byType(TextField), 'liburan');
     await tester.pumpAndSettle();
-    expect(find.text('Tulis judul cerita dulu, mis. liburan.'), findsNothing);
+    expect(find.text('Tulis tema cerita dulu, mis. liburan.'), findsNothing);
   });
 
   testWidgets(
@@ -192,7 +192,7 @@ void main() {
       await _pumpStoryReading(tester, aiWorkerService: ai);
 
       await tester.enterText(find.byType(TextField), 'liburan');
-      await tester.tap(find.text('Generate'));
+      await tester.tap(find.text('Buat Cerita'));
       await tester.pumpAndSettle();
 
       expect(
@@ -218,7 +218,7 @@ void main() {
     await _pumpStoryReading(tester, aiWorkerService: ai);
 
     await tester.enterText(find.byType(TextField), 'liburan');
-    await tester.tap(find.text('Generate'));
+    await tester.tap(find.text('Buat Cerita'));
     await tester.pumpAndSettle();
 
     expect(
@@ -246,12 +246,12 @@ void main() {
     await _pumpStoryReading(tester, aiWorkerService: ai);
 
     await tester.enterText(find.byType(TextField), 'A');
-    await tester.tap(find.text('Generate'));
+    await tester.tap(find.text('Buat Cerita'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Story #1', findRichText: true), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'B');
-    await tester.tap(find.text('Generate Ulang'));
+    await tester.tap(find.text('Buat Ulang'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Story #2', findRichText: true), findsOneWidget);
@@ -274,7 +274,7 @@ void main() {
           true;
 
       await tester.enterText(find.byType(TextField), 'liburan');
-      await tester.tap(find.text('Generate'));
+      await tester.tap(find.text('Buat Cerita'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Selanjutnya →'));
@@ -283,7 +283,7 @@ void main() {
       expect(find.byType(ClozeTestScreen), findsNothing);
       expect(find.byType(StoryReadingScreen), findsOneWidget);
       expect(
-        find.text('Gagal melanjutkan ke Cloze Test. Coba lagi.'),
+        find.text('Gagal lanjut ke langkah berikutnya. Coba lagi.'),
         findsOneWidget,
       );
       // Still retryable — the story and the button are both still there.
@@ -313,7 +313,7 @@ void main() {
               as _FakeLearningSessionService;
 
       await tester.enterText(find.byType(TextField), 'liburan');
-      await tester.tap(find.text('Generate'));
+      await tester.tap(find.text('Buat Cerita'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Selanjutnya →'));
       await tester.pumpAndSettle();
@@ -353,7 +353,7 @@ void main() {
               as _FakeLearningSessionService;
 
       await tester.enterText(find.byType(TextField), 'liburan');
-      await tester.tap(find.text('Generate'));
+      await tester.tap(find.text('Buat Cerita'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Selanjutnya →'));
       await tester.pumpAndSettle();
@@ -362,11 +362,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Cerita sudah dikunci dan tidak dapat diubah lagi.'),
+        find.text('Cerita ini sudah dipakai dan tidak bisa diganti lagi.'),
         findsOneWidget,
       );
       final generateUlang = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Generate Ulang'),
+        find.widgetWithText(FilledButton, 'Buat Ulang'),
       );
       expect(generateUlang.onPressed, isNull);
 
@@ -387,7 +387,7 @@ void main() {
       await _pumpStoryReading(tester, aiWorkerService: ai);
 
       await tester.enterText(find.byType(TextField), 'olahraga');
-      await tester.tap(find.text('Generate'));
+      await tester.tap(find.text('Buat Cerita'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Terjemahan'));

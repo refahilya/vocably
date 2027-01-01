@@ -118,7 +118,7 @@ void main() {
     await _pumpClozeTest(tester);
 
     expect(find.byType(DropdownButton<String>), findsNWidgets(2));
-    final submit = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Submit'));
+    final submit = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Periksa Jawaban'));
     expect(submit.onPressed, isNull);
   });
 
@@ -139,13 +139,13 @@ void main() {
     await tester.tap(find.text('run').last);
     await tester.pumpAndSettle();
 
-    final submit = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Submit'));
+    final submit = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Periksa Jawaban'));
     expect(submit.onPressed, isNotNull);
 
-    await tester.tap(find.text('Submit'));
+    await tester.tap(find.text('Periksa Jawaban'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Submit'), findsNothing);
+    expect(find.text('Periksa Jawaban'), findsNothing);
     expect(find.text('Selanjutnya →'), findsOneWidget);
     expect(
       find.text('Ada jawaban yang salah. Jawaban yang benar ditandai hijau.'),
@@ -169,7 +169,7 @@ void main() {
     await tester.tap(find.text('souvenir').last);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Submit'));
+    await tester.tap(find.text('Periksa Jawaban'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Selanjutnya →'));
     await tester.pumpAndSettle();
@@ -212,7 +212,7 @@ void main() {
       await tester.tap(find.text('souvenir').last);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Submit'));
+      await tester.tap(find.text('Periksa Jawaban'));
       await tester.pumpAndSettle();
 
       final answersAfterSubmit = Map.of(
@@ -264,14 +264,14 @@ void main() {
       await tester.tap(find.text('souvenir').last);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Submit'));
+      await tester.tap(find.text('Periksa Jawaban'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Selanjutnya →'));
       await tester.pumpAndSettle();
 
       expect(find.byType(CowriteScreen), findsNothing);
       expect(find.byType(ClozeTestScreen), findsOneWidget);
-      expect(find.text('Gagal menyimpan hasil Cloze Test. Coba lagi.'), findsOneWidget);
+      expect(find.text('Gagal menyimpan jawabanmu. Coba lagi.'), findsOneWidget);
       // Still retryable — the button is still there, unchanged.
       expect(find.text('Selanjutnya →'), findsOneWidget);
     },
@@ -339,7 +339,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap Submit — triggers another rebuild
-      await tester.tap(find.text('Submit'));
+      await tester.tap(find.text('Periksa Jawaban'));
       await tester.pumpAndSettle();
 
       final optionsAfterSubmit = [
@@ -389,7 +389,7 @@ void main() {
       await tester.tap(find.text('run').last);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Submit'));
+      await tester.tap(find.text('Periksa Jawaban'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Selanjutnya →'));
       await tester.pumpAndSettle();
@@ -417,7 +417,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('run').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Submit'));
+      await tester.tap(find.text('Periksa Jawaban'));
       await tester.pumpAndSettle();
 
       Finder labelled(String label) => find.byWidgetPredicate(
