@@ -35,6 +35,9 @@ class _FakeLearningSessionService extends LearningSessionService {
   int overwriteStoryCallCount = 0;
   int advanceToClozeTestCallCount = 0;
 
+  /// When set, advanceToClozeTest waits for it, like a slow connection.
+  Completer<void>? advanceGate;
+
   @override
   Future<String> createSession({
     required String studentId,
@@ -59,6 +62,7 @@ class _FakeLearningSessionService extends LearningSessionService {
   @override
   Future<void> advanceToClozeTest(String sessionId) async {
     advanceToClozeTestCallCount++;
+    if (advanceGate != null) await advanceGate!.future;
     if (throwOnAdvanceToClozeTest) {
       throw Exception('permission-denied (simulated)');
     }
@@ -256,6 +260,29 @@ void main() {
 
     expect(find.textContaining('Story #2', findRichText: true), findsOneWidget);
     expect(find.textContaining('Story #1', findRichText: true), findsNothing);
+  });
+
+  testWidgets('Selanjutnya is disabled and says Menyimpan… while the story is saved', (tester) async {
+    final ai = _FakeAiWorkerService()
+      ..handler = (prompt) => GenerateStoryResult(story: 'I [[run|ran]] today.', translation: 'T');
+    final container = await _pumpStoryReading(tester, aiWorkerService: ai);
+    final sessions = container.read(learningSessionServiceProvider) as _FakeLearningSessionService;
+    final gate = sessions.advanceGate = Completer<void>();
+
+    await tester.enterText(find.byType(TextField), 'liburan');
+    await tester.tap(find.text('Buat Cerita'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Selanjutnya →'));
+    await tester.pump();
+
+    expect(find.text('Menyimpan…'), findsOneWidget);
+    await tester.tap(find.text('Menyimpan…'));
+    await tester.pump();
+    expect(sessions.advanceToClozeTestCallCount, 1);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(ClozeTestScreen), findsOneWidget);
   });
 
   testWidgets(

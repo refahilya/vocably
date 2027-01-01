@@ -212,7 +212,9 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   yang sedang tampil **persis saat** "Selanjutnya" ditekan itulah yang jadi
   cerita resmi sesi ini.
 - Bar bawah menempel: tombol solid navy "Selanjutnya →", penuh selebar layar di
-  HP dan rata kanan di layar lebar.
+  HP dan rata kanan di layar lebar. Selama menyimpan, tombol itu nonaktif dan
+  bertuliskan "Menyimpan…" (sama di Cloze Test), supaya ketukan kedua tidak
+  membuka fase berikutnya dua kali.
 - **Error state generate:** kalau Worker gagal (koneksi, OpenAI error, atau
   validasi penanda gagal), tampilkan pesan inline yang ramah + tombol "Coba
   lagi" — jangan layar kosong dan jangan pesan error mentah.
@@ -263,7 +265,9 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
   seperti jalur utama.
 - Saat semua target word terpakai: banner sukses hijau muda dengan ikon 🎉
   "Selamat! Semua kata target sudah digunakan!" dan tombol full-width hijau
-  solid "✓ Selesai" menggantikan input chat.
+  solid "✓ Selesai" menggantikan input chat. Setelah tersimpan, siswa kembali
+  ke Belajar dengan snackbar "Sesi selesai dan tersimpan. Lihat kata-katamu di
+  Riwayat."
 
 ## 4. Ikon & Aset
 

@@ -224,7 +224,13 @@ class _CowriteScreenState extends ConsumerState<CowriteScreen> {
         ref.read(learningFlowControllerProvider).currentPhase ==
         LearningSessionPhase.selesai;
     if (succeeded && context.mounted) {
+      // The app-wide messenger outlives this screen, so the confirmation
+      // shows on the dashboard the student lands on.
+      final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).popUntil((route) => route.isFirst);
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Sesi selesai dan tersimpan. Lihat kata-katamu di Riwayat.')),
+      );
     }
   }
 }

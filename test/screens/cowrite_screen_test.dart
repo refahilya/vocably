@@ -169,7 +169,7 @@ Future<ProviderContainer> _pumpCowrite(
         home: Navigator(
           key: innerNavigatorKey,
           onGenerateRoute: (_) =>
-              MaterialPageRoute(builder: (_) => const Text('Origin screen')),
+              MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Origin screen'))),
         ),
       ),
     ),
@@ -335,6 +335,7 @@ void main() {
       expect(progressService.recordCowriteCompletionCalls, hasLength(1));
       expect(find.text('Origin screen'), findsOneWidget);
       expect(find.byType(CowriteScreen), findsNothing);
+      expect(find.text('Sesi selesai dan tersimpan. Lihat kata-katamu di Riwayat.'), findsOneWidget);
     },
   );
 

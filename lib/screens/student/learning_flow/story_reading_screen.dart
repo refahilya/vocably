@@ -37,6 +37,10 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
   /// say why nothing happened. Cleared as soon as the student types.
   bool _titleMissing = false;
 
+  /// True while "Selanjutnya" saves the story, so a second tap on a slow
+  /// connection cannot open Cloze Test twice.
+  bool _advancing = false;
+
   void _generate(LearningFlowController controller) {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
@@ -211,10 +215,15 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
                     ? double.infinity
                     : 240,
                 child: FilledButton(
-                  onPressed: state.storyContent == null
+                  onPressed: state.storyContent == null || _advancing
                       ? null
                       : () async {
-                          await controller.advanceToClozeTest();
+                          setState(() => _advancing = true);
+                          try {
+                            await controller.advanceToClozeTest();
+                          } finally {
+                            if (mounted) setState(() => _advancing = false);
+                          }
                           // `advanceToClozeTest` no longer throws on failure
                           // (Milestone 7 Phase 2 Stage 6) — check the
                           // freshly-updated state to see whether the write
@@ -235,7 +244,16 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
                             );
                           }
                         },
-                  child: const Text('Selanjutnya →'),
+                  child: _advancing
+                      ? const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AppButtonSpinner(size: 16),
+                            SizedBox(width: AppSpacing.sm),
+                            Flexible(child: Text('Menyimpan…')),
+                          ],
+                        )
+                      : const Text('Selanjutnya →'),
                 ),
               ),
             ),

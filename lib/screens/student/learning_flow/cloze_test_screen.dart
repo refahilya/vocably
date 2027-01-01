@@ -34,6 +34,10 @@ class ClozeTestScreen extends ConsumerStatefulWidget {
 }
 
 class _ClozeTestScreenState extends ConsumerState<ClozeTestScreen> {
+  /// True while "Selanjutnya" saves the answers, so a second tap cannot
+  /// open Co-Write twice.
+  bool _advancing = false;
+
   List<String>? _shuffledOptions;
 
   List<String> _resolveOptions(List<String> wordIds) {
@@ -120,24 +124,40 @@ class _ClozeTestScreenState extends ConsumerState<ClozeTestScreen> {
             maxWidth: AppContentWidth.reading,
             child: state.hasSubmittedCloze
                 ? FilledButton(
-                    onPressed: () async {
-                      await controller.confirmClozeAndAdvance(segments);
-                      // `confirmClozeAndAdvance` no longer throws on
-                      // failure (Milestone 7 Phase 2 Stage 3) — check
-                      // the freshly-updated state to see whether the
-                      // write actually succeeded before navigating on;
-                      // a failure leaves `clozeSubmitError` set and
-                      // `currentPhase` still `clozeTest`, so the
-                      // student stays here and can retry.
-                      final succeeded =
-                          ref.read(learningFlowControllerProvider).clozeSubmitError == null;
-                      if (succeeded && context.mounted) {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const CowriteScreen()),
-                        );
-                      }
-                    },
-                    child: const Text('Selanjutnya →'),
+                    onPressed: _advancing
+                        ? null
+                        : () async {
+                          setState(() => _advancing = true);
+                          try {
+                            await controller.confirmClozeAndAdvance(segments);
+                          } finally {
+                            if (mounted) setState(() => _advancing = false);
+                          }
+                          // `confirmClozeAndAdvance` no longer throws on
+                          // failure (Milestone 7 Phase 2 Stage 3) — check
+                          // the freshly-updated state to see whether the
+                          // write actually succeeded before navigating on;
+                          // a failure leaves `clozeSubmitError` set and
+                          // `currentPhase` still `clozeTest`, so the
+                          // student stays here and can retry.
+                          final succeeded =
+                              ref.read(learningFlowControllerProvider).clozeSubmitError == null;
+                          if (succeeded && context.mounted) {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => const CowriteScreen()),
+                            );
+                          }
+                        },
+                    child: _advancing
+                        ? const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AppButtonSpinner(size: 16),
+                              SizedBox(width: AppSpacing.sm),
+                              Flexible(child: Text('Menyimpan…')),
+                            ],
+                          )
+                        : const Text('Selanjutnya →'),
                   )
                 : FilledButton(
                     onPressed: allAnswered ? controller.submitCloze : null,
