@@ -207,12 +207,14 @@ class _HeaderCard extends ConsumerWidget {
                     // audio" — see the class doc comment on why this
                     // always goes through TTS rather than a real
                     // recording.
-                    IconButton(
-                      icon: const Icon(Icons.volume_up),
-                      tooltip: 'Putar pengucapan',
-                      color: AppColors.primary,
-                      onPressed: () =>
-                          ref.read(ttsServiceProvider).speak(entry.word),
+                    Tooltip(
+                      message: 'Putar pengucapan',
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.volume_up),
+                        label: const Text('Dengarkan'),
+                        onPressed: () =>
+                            ref.read(ttsServiceProvider).speak(entry.word),
+                      ),
                     ),
                   ],
                 ),
@@ -225,18 +227,27 @@ class _HeaderCard extends ConsumerWidget {
                     for (final topic in entry.topics) AppBadge(text: topic),
                   ],
                 ),
+                // Under the word rather than beside it, so the labelled
+                // button leaves the title its full width on a phone.
+                if (!hideCartAction) ...[
+                  const SizedBox(height: AppSpacing.smd),
+                  Tooltip(
+                    message: inCart
+                        ? 'Hapus dari Keranjang Pelajari'
+                        : 'Tambah ke Keranjang Pelajari',
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: inCart ? AppColors.success : AppColors.primary,
+                      ),
+                      icon: Icon(inCart ? Icons.check_circle : Icons.add_circle_outline),
+                      label: Text(inCart ? 'Ada di keranjang' : 'Tambah ke keranjang'),
+                      onPressed: onToggleCart,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          if (!hideCartAction)
-            IconButton(
-              icon: Icon(inCart ? Icons.check_circle : Icons.add_circle_outline),
-              color: inCart ? AppColors.success : AppColors.primary,
-              tooltip: inCart
-                  ? 'Hapus dari Keranjang Pelajari'
-                  : 'Tambah ke Keranjang Pelajari',
-              onPressed: onToggleCart,
-            ),
         ],
       ),
     );

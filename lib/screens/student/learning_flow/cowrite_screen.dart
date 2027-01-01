@@ -476,13 +476,16 @@ class _ComposeBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              IconButton.filled(
-                tooltip: 'Kirim',
-                style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: isSending || isRequestingSuggestion ? null : onSend,
-                icon: isSending
-                    ? const AppButtonSpinner(size: 16)
-                    : const Icon(Icons.send),
+              Tooltip(
+                message: 'Kirim',
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                  onPressed: isSending || isRequestingSuggestion ? null : onSend,
+                  icon: isSending
+                      ? const AppButtonSpinner(size: 16)
+                      : const Icon(Icons.send),
+                  label: const Text('Kirim'),
+                ),
               ),
             ],
           ),

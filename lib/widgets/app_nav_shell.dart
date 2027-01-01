@@ -128,11 +128,20 @@ class _AppNavShellState extends State<AppNavShell> {
                         alignment: Alignment.bottomCenter,
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                          child: IconButton(
-                            icon: const Icon(Icons.logout),
-                            color: AppColors.onNavyMuted,
-                            tooltip: 'Keluar',
-                            onPressed: widget.onLogout,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.logout),
+                                color: AppColors.onNavyMuted,
+                                tooltip: 'Keluar',
+                                onPressed: widget.onLogout,
+                              ),
+                              Text(
+                                'Keluar',
+                                style: AppTextStyles.caption.copyWith(color: AppColors.onNavyMuted),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -156,10 +165,14 @@ class _AppNavShellState extends State<AppNavShell> {
         title: const AppWordmark(),
         actions: [
           if (widget.onLogout != null)
-            IconButton(
-              icon: const Icon(Icons.logout),
-              tooltip: 'Keluar',
-              onPressed: widget.onLogout,
+            Tooltip(
+              message: 'Keluar',
+              child: TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                icon: const Icon(Icons.logout),
+                label: const Text('Keluar'),
+                onPressed: widget.onLogout,
+              ),
             ),
         ],
         bottom: PreferredSize(

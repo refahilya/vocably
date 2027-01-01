@@ -240,6 +240,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byTooltip('Tambah ke Keranjang Pelajari'), findsOneWidget);
+      expect(find.text('Tambah ke keranjang'), findsOneWidget);
+      expect(find.text('Dengarkan'), findsOneWidget);
     },
   );
 

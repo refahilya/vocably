@@ -279,6 +279,10 @@ bawah app bar, style konsisten dengan stepper §3.1 tapi versi 2 opsi.
 - Ikon speaker — tombol putar audio pengucapan.
 - Bendera Indonesia kecil 🇮🇩 — penanda terjemahan Indonesia di card detail
   kata.
+- **Tombol ikon yang ditekan siswa selalu berlabel teks** (tooltip tidak
+  muncul di HP): "Keluar", "Tambah"/"Dipilih" di daftar kata, "Dengarkan" dan
+  "Tambah ke keranjang"/"Ada di keranjang" di detail kata, "Hapus" di keranjang,
+  "Kirim" di Co-Write. Panah halaman cukup ikon karena diapit "Halaman N dari M".
 
 ## 5. Desain Baru untuk Elemen yang Belum Ada di Versi Lama
 

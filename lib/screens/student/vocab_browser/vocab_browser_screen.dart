@@ -70,7 +70,7 @@ class _VocabBrowserScreenState extends ConsumerState<VocabBrowserScreen> {
         // A phone held sideways has no height to spare for it.
         if (!isShortWindow(context)) ...[
           const Text(
-            'Pilih level, lalu ketuk tanda + pada kata untuk memasukkannya ke keranjang.',
+            'Pilih level, lalu ketuk Tambah pada kata untuk memasukkannya ke keranjang.',
             style: AppTextStyles.caption,
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -572,21 +572,42 @@ class _VocabWordTile extends ConsumerWidget {
             // web); a small green check (§1's documented "chip aktif ...
             // centang hijau kecil") marks a word already selected. Tapping
             // again removes it — SPEC.md §3.4's "tambah kata / kurangi kata".
-            IconButton(
-              icon: Icon(
-                inCart ? Icons.check_circle : Icons.add_circle_outline,
-              ),
-              color: inCart ? AppColors.success : AppColors.primary,
-              tooltip: inCart
+            // The icon carries a word under it: a phone shows no tooltip.
+            Tooltip(
+              message: inCart
                   ? 'Hapus dari Keranjang Pelajari'
                   : 'Tambah ke Keranjang Pelajari',
-              onPressed: () {
-                if (!ref.read(learningCartProvider.notifier).toggle(entry)) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text(kLearningCartFullMessage)),
-                  );
-                }
-              },
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppRadius.small),
+                onTap: () {
+                  if (!ref.read(learningCartProvider.notifier).toggle(entry)) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text(kLearningCartFullMessage)),
+                    );
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        inCart ? Icons.check_circle : Icons.add_circle_outline,
+                        color: inCart ? AppColors.success : AppColors.primary,
+                      ),
+                      Text(
+                        inCart ? 'Dipilih' : 'Tambah',
+                        style: AppTextStyles.caption.copyWith(
+                          color: inCart ? AppColors.success : AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ],
         ),

@@ -57,6 +57,7 @@ void main() {
 
     expect(find.text('apple'), findsOneWidget);
     expect(find.text('Keranjang Pelajari masih kosong.'), findsNothing);
+    expect(find.text('Hapus'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.close));
     await tester.pump();

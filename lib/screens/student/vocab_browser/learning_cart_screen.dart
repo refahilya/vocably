@@ -129,10 +129,14 @@ class _CartItemTile extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.close, color: AppColors.error),
-            tooltip: 'Hapus dari keranjang',
-            onPressed: onRemove,
+          Tooltip(
+            message: 'Hapus dari keranjang',
+            child: TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              icon: const Icon(Icons.close),
+              label: const Text('Hapus'),
+              onPressed: onRemove,
+            ),
           ),
         ],
       ),

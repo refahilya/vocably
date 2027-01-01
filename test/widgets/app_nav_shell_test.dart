@@ -110,6 +110,7 @@ void main() {
         final logoutButton = find.byTooltip('Keluar');
         expect(logoutButton, findsOneWidget);
         expect(find.byIcon(Icons.logout), findsOneWidget);
+        expect(find.text('Keluar'), findsOneWidget);
 
         await tester.tap(logoutButton);
         await tester.pump();
@@ -136,6 +137,7 @@ void main() {
         final logoutButton = find.byTooltip('Keluar');
         expect(logoutButton, findsOneWidget);
         expect(find.byIcon(Icons.logout), findsOneWidget);
+        expect(find.text('Keluar'), findsOneWidget);
 
         await tester.tap(logoutButton);
         await tester.pump();
