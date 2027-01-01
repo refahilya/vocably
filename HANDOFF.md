@@ -12,6 +12,55 @@ proyek, tidak direproduksi agen · **[catatan]** = tercatat di riwayat, tidak
 dicek ulang hari ini · **[asumsi]** = keputusan sementara agen yang perlu
 dikonfirmasi peneliti.
 
+## 0. Perbaikan dari review ahli media (2027-01-01, branch `revisi-ahli-media`, pratinjau)
+
+Verdict ahli media: **layak dengan revisi**. Studi mulai 6 Jan, Pre-Test dibuka
+lagi ±5 Jan. Dikerjakan agen satu per satu di branch `revisi-ahli-media`
+(satu commit per fix, sudah di-push; `main` dan situs live tidak berubah):
+
+- **Penyebab "cerita gagal dibuat"** [terverifikasi 2026-12-30 & 2027-01-01]:
+  akun validator (siswa2) login 30 Des tanpa satu pun sesi tercipta, padahal
+  akun pemilik berhasil generate pagi itu. Uji langsung ke Worker produksi
+  (akun `panduan@demo.com`, 33 panggilan): gagal **502 validasi penanda
+  tepat-sekali** 3 kata 0/3, **5 kata 4/15**, 8–10 kata 2/6, 12–20 kata 8/9;
+  paling lama 25,5 s (batas 45 s); 12 panggilan serentak tanpa 429. Bukan
+  timeout, kuota, Safari, atau beban kelas.
+- **Fix 1** (app saja, tanpa deploy Worker): satu coba ulang otomatis untuk
+  502 `/generate-story`; pesan galat per penyebab; petunjuk bila judul kosong;
+  keranjang maks. 10 kata (`SPEC.md` §3.4).
+- **Fix 2:** area cerita menampilkan "Sedang membuat cerita… Biasanya 5–30
+  detik." selama AI menulis; "Coba lagi" sudah ada.
+- **Fix 3:** petunjuk di bawah kolom — login/daftar/lengkapi profil (wajib diisi
+  per kolom, format email, password daftar min. 6 karakter; galat login
+  `too-many-requests`/tanpa koneksi); placement "Belum dijawab. Pilih E jika
+  tidak tahu."; Co-Write bila Kirim ditekan dengan kotak kosong
+  (`lib/utils/form_validators.dart` baru).
+- **Fix 4:** satu baris petunjuk di layar siswa (masuk, daftar, Belajar,
+  Jelajah Kosakata, keranjang, Baca Cerita, Isi Kata, Co-Write, Riwayat) dan
+  label tanpa istilah Inggris: Generate → Buat Cerita/Buat Ulang, Submit →
+  Periksa Jawaban, stepper Membaca/Isi Kata/Menulis, POS → Jenis Kata,
+  Mastered/Difficult → Dikuasai/Perlu Diulang (aturan di
+  `DESIGN_REFERENCE.md` §0). Teks petunjuk Placement & Pre/Post-Test tidak
+  diubah. **Panduan pengguna di `docs/` (teks dan tangkapan layar) masih
+  memakai label lama.**
+- **Fix 5:** tombol lanjut di layar buntu — hasil placement "Kembali ke Belajar",
+  Target Kata kosong "Pilih Kata Sendiri", sesi riset selesai "Kembali ke Belajar".
+- **Fix 6:** label teks pada tombol ikon (Keluar, Tambah/Dipilih, Dengarkan,
+  Tambah ke keranjang, Hapus, Kirim).
+- **Fix 7:** "Selanjutnya" Baca Cerita & Cloze nonaktif "Menyimpan…" selama
+  menyimpan; snackbar setelah sesi selesai.
+- **Fix 8** (tampilan lebih menarik) **dilewati** atas keputusan pemilik
+  (bertentangan dengan gaya "buku latihan" yang dikunci).
+- `flutter analyze` 0 isu; `flutter test --concurrency=1` **1069/1069** (commit `616d728`).
+- **Pratinjau** (Hosting preview channel, kedaluwarsa 2027-01-31):
+  https://vocably-idn-en--revisi-ahli-media-jqym54jh.web.app — memakai Firebase
+  dan Worker **produksi** (pakai akun non-peserta). Generate cerita di pratinjau
+  baru jalan setelah origin itu ditambahkan ke `ALLOWED_ORIGINS` Worker (deploy
+  oleh pemilik; wrangler tidak login di mesin agen). Setelah persetujuan
+  pembimbing: merge ke `main`, deploy hosting live, lalu hapus origin pratinjau.
+- **Belum diuji** manual di browser/HP. Perbaikan akar di Worker (mengapa
+  penanda sering meleset) ditunda, lihat §7.
+
 ## 1. Git
 
 - **`vocably`** [terverifikasi 2026-11-07]: `main` = `origin/main` di
@@ -223,6 +272,7 @@ izin wali sudah ditangani; kebijakan retensi/akses ditunda.
 | App tidak memverifikasi hash bank placement (tidak ada paket `crypto`); urutan butir tetap divalidasi rules terhadap `placementInstrument` di server | Diterima; tambah dependensi hanya dengan persetujuan |
 | `tabSwitchCount` hanya `hidden` (visibilitychange); perangkat kedua/split-screen tidak terdeteksi; nilai ditulis client | Hanya dicatat, tidak pernah dipakai untuk tindakan |
 | Penilaian placement mengirim hingga 6 usulan (5 ditolak rules) — muncul sebagai peringatan permission-denied di konsol | Sesuai desain |
+| **`/generate-story` sering gagal validasi penanda** (±1 dari 4 untuk 5 kata, diukur 2027-01-01) | Dimitigasi di app (coba ulang otomatis sekali, §0). Akar di Worker (bentuk kegagalan model belum diketahui; Worker tidak mengembalikan teksnya) — butuh diagnosis + deploy Worker, dengan izin |
 | Validator Co-Write heuristik tanpa data POS | Diketahui, terdokumentasi |
 | Deteksi bahasa Indonesia berbasis daftar kata | Hanya uji unit & kontrak prompt |
 | Penilaian makna CW-05 dan kualitas output LLM | Perlu uji langsung dengan model asli |
