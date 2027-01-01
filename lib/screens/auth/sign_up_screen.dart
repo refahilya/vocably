@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/sign_up_controller.dart';
 import '../../theme/theme.dart';
+import '../../utils/form_validators.dart';
 import '../../widgets/app_brand.dart';
 import '../../widgets/app_feedback.dart';
 import 'login_screen.dart';
@@ -55,6 +56,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         'email-already-in-use' => 'Email ini sudah terdaftar.',
         'invalid-email' => 'Format email tidak valid.',
         'weak-password' => 'Password terlalu lemah (minimal 6 karakter).',
+        'network-request-failed' => 'Tidak ada koneksi internet. Periksa koneksi, lalu coba lagi.',
         _ => 'Gagal mendaftar. Silakan coba lagi.',
       };
     }
@@ -78,8 +80,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 decoration: const InputDecoration(labelText: 'Nama'),
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.name],
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
+                validator: validateName,
               ),
               const SizedBox(height: AppSpacing.md),
               TextFormField(
@@ -89,17 +90,18 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 autocorrect: false,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
+                validator: validateEmail,
               ),
               const SizedBox(height: AppSpacing.md),
               TextFormField(
                 controller: _passwordController,
-                decoration: const InputDecoration(labelText: 'Password'),
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  helperText: 'Minimal 6 karakter. Catat password-mu.',
+                ),
                 obscureText: true,
                 autofillHints: const [AutofillHints.newPassword],
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? 'Wajib diisi' : null,
+                validator: validateNewPassword,
               ),
               const SizedBox(height: AppSpacing.sm),
               SwitchListTile(
@@ -120,7 +122,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   textCapitalization: TextCapitalization.none,
                   validator: (v) =>
                       (_asTeacher && (v == null || v.trim().isEmpty))
-                      ? 'Wajib diisi'
+                      ? 'Kode akses guru wajib diisi.'
                       : null,
                 ),
               ],

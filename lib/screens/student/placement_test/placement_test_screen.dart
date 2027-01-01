@@ -312,7 +312,9 @@ class _ItemView extends StatelessWidget {
                 SizedBox(
                   height: 20,
                   child: Text(
-                    saving ? 'Menyimpan…' : (saved != null ? 'Tersimpan' : ''),
+                    saving
+                        ? 'Menyimpan…'
+                        : (saved != null ? 'Tersimpan' : 'Belum dijawab. Pilih E jika tidak tahu.'),
                     style: AppTextStyles.caption,
                   ),
                 ),

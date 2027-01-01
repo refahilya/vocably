@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/login_controller.dart';
 import '../../theme/theme.dart';
+import '../../utils/form_validators.dart';
 import '../../widgets/app_brand.dart';
 import '../../widgets/app_feedback.dart';
 import 'sign_up_screen.dart';
@@ -44,6 +45,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         'wrong-password' ||
         'invalid-credential' => 'Email atau password salah.',
         'invalid-email' => 'Format email tidak valid.',
+        'too-many-requests' => 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.',
+        'network-request-failed' => 'Tidak ada koneksi internet. Periksa koneksi, lalu coba lagi.',
         _ => 'Gagal masuk. Silakan coba lagi.',
       };
     }
@@ -69,8 +72,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 autocorrect: false,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
+                validator: validateEmail,
               ),
               const SizedBox(height: AppSpacing.md),
               TextFormField(
@@ -81,8 +83,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 onFieldSubmitted: (_) {
                   if (!state.isLoading) _submit();
                 },
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? 'Wajib diisi' : null,
+                validator: validateLoginPassword,
               ),
               const SizedBox(height: AppSpacing.lg),
               if (state.hasError)

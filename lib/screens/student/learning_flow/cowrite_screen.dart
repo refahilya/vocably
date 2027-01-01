@@ -22,6 +22,9 @@ class CowriteScreen extends ConsumerStatefulWidget {
 
 class _CowriteScreenState extends ConsumerState<CowriteScreen> {
   final _textController = TextEditingController();
+
+  /// True after Kirim was pressed with an empty box; cleared on typing.
+  bool _emptyTurnHint = false;
   final _inputFocusNode = FocusNode();
   final _chatScrollController = ScrollController();
   int _lastTranscriptLength = 0;
@@ -73,7 +76,10 @@ class _CowriteScreenState extends ConsumerState<CowriteScreen> {
 
   Future<void> _handleSend(LearningFlowController controller) async {
     final text = _textController.text;
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty) {
+      setState(() => _emptyTurnHint = true);
+      return;
+    }
     final sendFuture = controller.sendTurn(text);
     final currentState = ref.read(learningFlowControllerProvider);
     if (!currentState.isSendingTurn) {
@@ -183,6 +189,10 @@ class _CowriteScreenState extends ConsumerState<CowriteScreen> {
                     isRequestingSuggestion: state.isRequestingSuggestion,
                     onRequestSuggestion: controller.requestSuggestion,
                     onSend: () => _handleSend(controller),
+                    emptyHint: _emptyTurnHint,
+                    onChanged: () {
+                      if (_emptyTurnHint) setState(() => _emptyTurnHint = false);
+                    },
                   ),
           ),
         ],
@@ -400,8 +410,12 @@ class _ComposeBar extends StatelessWidget {
     required this.isRequestingSuggestion,
     required this.onRequestSuggestion,
     required this.onSend,
+    this.emptyHint = false,
+    this.onChanged,
   });
 
+  final bool emptyHint;
+  final VoidCallback? onChanged;
   final TextEditingController textController;
   final FocusNode focusNode;
   final String? suggestion;
@@ -438,11 +452,16 @@ class _ComposeBar extends StatelessWidget {
                   focusNode: focusNode,
                   enabled: !isSending,
                   autofillHints: null,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'Tulis kalimatmu...',
+                    errorText: emptyHint
+                        ? 'Tulis satu kalimat bahasa Inggris dulu, lalu tekan Kirim.'
+                        : null,
+                    errorMaxLines: 2,
                   ),
                   minLines: 1,
                   maxLines: 3,
+                  onChanged: (_) => onChanged?.call(),
                   onSubmitted: (_) => onSend(),
                 ),
               ),

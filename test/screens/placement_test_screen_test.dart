@@ -71,8 +71,10 @@ void main() {
     expect(find.text('Soal 1 dari 50'), findsOneWidget);
     expect(find.textContaining('E. Saya tidak tahu'), findsOneWidget);
     expect(find.textContaining('A1'), findsNothing, reason: 'band labels are never shown');
+    expect(find.text('Belum dijawab. Pilih E jika tidak tahu.'), findsOneWidget);
     await tap(tester, find.byKey(const ValueKey('placement-option-E')));
     expect(find.text('Tersimpan'), findsOneWidget);
+    expect(find.text('Belum dijawab. Pilih E jika tidak tahu.'), findsNothing);
     expect(service.attempts.values.single.answers.values.single, 'E');
   });
 

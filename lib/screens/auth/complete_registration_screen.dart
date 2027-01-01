@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/auth_providers.dart';
 import '../../providers/complete_registration_controller.dart';
 import '../../theme/theme.dart';
+import '../../utils/form_validators.dart';
 import '../../widgets/app_brand.dart';
 import '../../widgets/app_feedback.dart';
 
@@ -64,8 +65,7 @@ class _CompleteRegistrationScreenState
             TextFormField(
               controller: _nameController,
               decoration: const InputDecoration(labelText: 'Nama'),
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
+              validator: validateName,
             ),
             const SizedBox(height: AppSpacing.lg),
             if (state.hasError)

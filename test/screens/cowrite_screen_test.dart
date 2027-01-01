@@ -197,6 +197,26 @@ void main() {
     );
   });
 
+  testWidgets('Kirim with an empty box explains why, and typing clears it', (tester) async {
+    var calls = 0;
+    final ai = _FakeAiWorkerService()
+      ..handler = (transcript, remaining, requestSuggestion) {
+        calls++;
+        throw const AiWorkerException('should not be called');
+      };
+    await _pumpCowrite(tester, ai: ai);
+
+    const hint = 'Tulis satu kalimat bahasa Inggris dulu, lalu tekan Kirim.';
+    await tester.tap(find.byTooltip('Kirim'));
+    await tester.pump();
+    expect(find.text(hint), findsOneWidget);
+    expect(calls, 0);
+
+    await tester.enterText(find.byType(TextField), 'I');
+    await tester.pump();
+    expect(find.text(hint), findsNothing);
+  });
+
   testWidgets('sending a turn appends chat bubbles and marks the used word', (tester) async {
     final ai = _FakeAiWorkerService()
       ..handler = (transcript, remaining, requestSuggestion) => const CowriteTurnResult(

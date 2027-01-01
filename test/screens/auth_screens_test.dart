@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vocably/screens/auth/login_screen.dart';
 import 'package:vocably/screens/auth/sign_up_screen.dart';
 import 'package:vocably/theme/theme.dart';
+import 'package:vocably/utils/form_validators.dart';
 
 /// Presentation-level guarantees of the sign-in screens. Sign-in itself goes
 /// through Firebase and is covered in `test/app_routing_test.dart` and by the
@@ -28,7 +29,16 @@ void main() {
       await pumpLogin(tester, size);
       await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
       await tester.pump();
-      expect(find.text('Wajib diisi'), findsNWidgets(2));
+      expect(find.text('Email wajib diisi.'), findsOneWidget);
+      expect(find.text('Password wajib diisi.'), findsOneWidget);
+    });
+
+    testWidgets('a mistyped email says what is wrong @ $label', (tester) async {
+      await pumpLogin(tester, size);
+      await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'siswa.gmail.com');
+      await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+      await tester.pump();
+      expect(find.text('Email belum benar. Contoh: nama@gmail.com'), findsOneWidget);
     });
 
     testWidgets('the root sign-in screen has no back button @ $label', (tester) async {
@@ -73,6 +83,20 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(submit);
     await tester.pump();
-    expect(find.text('Wajib diisi'), findsNWidgets(4));
+    expect(find.text('Nama wajib diisi.'), findsOneWidget);
+    expect(find.text('Email wajib diisi.'), findsOneWidget);
+    expect(find.text('Password wajib diisi.'), findsOneWidget);
+    expect(find.text('Kode akses guru wajib diisi.'), findsOneWidget);
+  });
+
+  test('form validators', () {
+    expect(validateEmail('nama@gmail.com'), isNull);
+    expect(validateEmail('  nama@sekolah.sch.id '), isNull);
+    expect(validateEmail('nama@gmail'), 'Email belum benar. Contoh: nama@gmail.com');
+    expect(validateEmail('nama gmail.com'), 'Email belum benar. Contoh: nama@gmail.com');
+    expect(validateNewPassword('12345'), 'Password minimal 6 karakter.');
+    expect(validateNewPassword('123456'), isNull);
+    expect(validateLoginPassword('1'), isNull);
+    expect(validateName('  '), 'Nama wajib diisi.');
   });
 }
