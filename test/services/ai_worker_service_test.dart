@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -159,6 +160,66 @@ void main() {
       expect(
         () => service.generateStory(targetWords: ['run'], prompt: 'liburan'),
         throwsA(isA<AiWorkerException>()),
+      );
+    });
+
+    test('retries once after a 502 and returns the second result', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        if (calls == 1) {
+          return http.Response(jsonEncode({'error': 'markers'}), 502);
+        }
+        return http.Response(
+          jsonEncode({'story': 'I [[run|ran]].', 'translation': 'Saya berlari.'}),
+          200,
+        );
+      });
+      final service = AiWorkerService(client: client, authService: _FakeAuthService('t'));
+
+      final result = await service.generateStory(targetWords: ['run'], prompt: 'liburan');
+
+      expect(result.story, 'I [[run|ran]].');
+      expect(calls, 2);
+    });
+
+    test('gives up after a second 502, with the status code on the error', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        return http.Response(jsonEncode({'error': 'markers'}), 502);
+      });
+      final service = AiWorkerService(client: client, authService: _FakeAuthService('t'));
+
+      await expectLater(
+        service.generateStory(targetWords: ['run'], prompt: 'liburan'),
+        throwsA(isA<AiWorkerException>().having((e) => e.statusCode, 'statusCode', 502)),
+      );
+      expect(calls, 2);
+    });
+
+    test('does not retry other failures (429)', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        return http.Response(jsonEncode({'error': 'Rate limit exceeded.'}), 429);
+      });
+      final service = AiWorkerService(client: client, authService: _FakeAuthService('t'));
+
+      await expectLater(
+        service.generateStory(targetWords: ['run'], prompt: 'liburan'),
+        throwsA(isA<AiWorkerException>().having((e) => e.statusCode, 'statusCode', 429)),
+      );
+      expect(calls, 1);
+    });
+
+    test('marks a timeout as timedOut', () async {
+      final client = MockClient((request) async => throw TimeoutException('slow'));
+      final service = AiWorkerService(client: client, authService: _FakeAuthService('t'));
+
+      await expectLater(
+        service.generateStory(targetWords: ['run'], prompt: 'liburan'),
+        throwsA(isA<AiWorkerException>().having((e) => e.timedOut, 'timedOut', true)),
       );
     });
 

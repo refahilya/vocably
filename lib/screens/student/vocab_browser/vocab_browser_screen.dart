@@ -572,8 +572,13 @@ class _VocabWordTile extends ConsumerWidget {
               tooltip: inCart
                   ? 'Hapus dari Keranjang Pelajari'
                   : 'Tambah ke Keranjang Pelajari',
-              onPressed: () =>
-                  ref.read(learningCartProvider.notifier).toggle(entry),
+              onPressed: () {
+                if (!ref.read(learningCartProvider.notifier).toggle(entry)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text(kLearningCartFullMessage)),
+                  );
+                }
+              },
             ),
           ],
         ),

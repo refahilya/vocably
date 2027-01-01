@@ -250,6 +250,11 @@ sisi siswa efeknya cuma satu: browse terasa instan.
 ### 3.4 Keranjang Pelajari
 - Fungsional: tambah kata (+), kurangi kata (–/x), lihat jumlah kata
   terpilih.
+- **Maksimal 10 kata** (keputusan pemilik, 2027-01-01). Kata ke-11 ditolak
+  dengan pesan "Keranjang sudah berisi 10 kata. Pelajari dulu, atau hapus
+  satu kata." Alasannya: uji langsung ke Worker menunjukkan cerita dengan
+  lebih dari ±10 kata hampir selalu gagal validasi penanda tepat-sekali.
+  Batas ini hanya untuk keranjang; target guru dan sesi riset tidak berubah.
 - Setelah siswa merasa cukup, gunakan tombol CTA untuk mulai fitur utama
   3-fase dengan kata-kata yang ada di keranjang.
 

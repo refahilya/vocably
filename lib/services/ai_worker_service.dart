@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -14,8 +15,15 @@ import 'auth_service.dart';
 /// (`DESIGN_REFERENCE.md` §5.8: show a dim "—" placeholder, no error
 /// screen).
 class AiWorkerException implements Exception {
-  const AiWorkerException(this.message);
+  const AiWorkerException(this.message, {this.statusCode, this.timedOut = false});
   final String message;
+
+  /// The Worker's HTTP status for a non-200 reply (e.g. 502, 429); `null`
+  /// for every other failure. Lets a caller word its message per cause.
+  final int? statusCode;
+
+  /// True when the client gave up waiting for the Worker.
+  final bool timedOut;
 
   @override
   String toString() => 'AiWorkerException: $message';
@@ -131,11 +139,23 @@ class AiWorkerService {
     required List<String> targetWords,
     required String prompt,
   }) async {
-    final decoded = await _postJson(
+    Future<Map<String, dynamic>> attempt() => _postJson(
       path: '/generate-story',
       body: {'targetWords': targetWords, 'prompt': prompt},
       timeout: const Duration(seconds: 45),
     );
+
+    // A 502 means the model missed the exactly-once markers even after the
+    // Worker's own retry — common (about 1 in 4 with 5 words, measured
+    // 2027-01-01). One more attempt here makes it rare without a Worker
+    // deploy. Nothing else is retried.
+    Map<String, dynamic> decoded;
+    try {
+      decoded = await attempt();
+    } on AiWorkerException catch (e) {
+      if (e.statusCode != 502) rethrow;
+      decoded = await attempt();
+    }
 
     final story = decoded['story'];
     final translation = decoded['translation'];
@@ -272,6 +292,8 @@ class AiWorkerService {
             body: jsonEncode(body),
           )
           .timeout(timeout);
+    } on TimeoutException catch (err) {
+      throw AiWorkerException('Timed out calling AI proxy: $err', timedOut: true);
     } catch (err) {
       throw AiWorkerException('Network error calling AI proxy: $err');
     }
@@ -279,6 +301,7 @@ class AiWorkerService {
     if (response.statusCode != 200) {
       throw AiWorkerException(
         'AI proxy returned ${response.statusCode}: ${response.body}',
+        statusCode: response.statusCode,
       );
     }
 

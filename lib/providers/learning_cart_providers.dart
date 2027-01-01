@@ -5,6 +5,15 @@ import '../utils/normalize_word.dart';
 
 part 'learning_cart_providers.g.dart';
 
+/// Most words one cart can hold (project owner, 2027-01-01). A live test
+/// showed stories with more than ~10 words almost always fail the
+/// exactly-once marker check.
+const int kLearningCartMaxWords = 10;
+
+/// Shown when a student tries to add an 11th word.
+const String kLearningCartFullMessage =
+    'Keranjang sudah berisi $kLearningCartMaxWords kata. Pelajari dulu, atau hapus satu kata.';
+
 /// "Keranjang Pelajari" (`SPEC.md` §3.4) — the student's in-progress
 /// selection of words to learn next.
 ///
@@ -38,10 +47,14 @@ class LearningCart extends _$LearningCart {
   /// Adds [entry] if not already present (by normalized word). A no-op,
   /// not an error, if it's already in the cart — "prevent duplicates"
   /// means silently keeping the existing one, not rejecting the call.
-  void add(VocabBundleEntry entry) {
+  /// Refused once the cart holds [kLearningCartMaxWords]; returns whether
+  /// the word is in the cart afterwards.
+  bool add(VocabBundleEntry entry) {
     final key = normalizeWord(entry.word);
-    if (state.containsKey(key)) return;
+    if (state.containsKey(key)) return true;
+    if (state.length >= kLearningCartMaxWords) return false;
     state = {...state, key: entry};
+    return true;
   }
 
   /// Removes the word matching [word] (normalized). A no-op if it isn't
@@ -53,13 +66,14 @@ class LearningCart extends _$LearningCart {
   }
 
   /// Adds [entry] if absent, removes it if present — what the browse
-  /// screen's per-word toggle button calls.
-  void toggle(VocabBundleEntry entry) {
+  /// screen's per-word toggle button calls. Returns `false` only when an
+  /// add was refused because the cart is full.
+  bool toggle(VocabBundleEntry entry) {
     if (contains(entry.word)) {
       remove(entry.word);
-    } else {
-      add(entry);
+      return true;
     }
+    return add(entry);
   }
 
   void clear() => state = {};

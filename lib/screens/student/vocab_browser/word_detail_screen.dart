@@ -66,8 +66,13 @@ class WordDetailScreen extends ConsumerWidget {
             lookupAsync: lookupAsync,
             inCart: inCart,
             hideCartAction: hideCartAction,
-            onToggleCart: () =>
-                ref.read(learningCartProvider.notifier).toggle(entry),
+            onToggleCart: () {
+              if (!ref.read(learningCartProvider.notifier).toggle(entry)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text(kLearningCartFullMessage)),
+                );
+              }
+            },
           ),
           primary: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

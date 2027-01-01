@@ -112,6 +112,25 @@ Future<ProviderContainer> _pumpStoryReading(
 }
 
 void main() {
+  testWidgets('Generate with an empty title explains why, and typing clears it', (tester) async {
+    var calls = 0;
+    final ai = _FakeAiWorkerService()
+      ..handler = (prompt) {
+        calls++;
+        return GenerateStoryResult(story: 'I [[run|ran]] today.', translation: 'T');
+      };
+    await _pumpStoryReading(tester, aiWorkerService: ai);
+
+    await tester.tap(find.text('Generate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tulis judul cerita dulu, mis. liburan.'), findsOneWidget);
+    expect(calls, 0);
+
+    await tester.enterText(find.byType(TextField), 'liburan');
+    await tester.pumpAndSettle();
+    expect(find.text('Tulis judul cerita dulu, mis. liburan.'), findsNothing);
+  });
+
   testWidgets(
     'generating a story shows the highlighted story and enables Selanjutnya',
     (tester) async {

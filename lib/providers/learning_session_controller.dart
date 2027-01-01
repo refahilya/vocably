@@ -418,7 +418,7 @@ class LearningFlowController extends _$LearningFlowController {
         isGenerating: false,
         generateError: refused
             ? kResearchSessionRefusedMessage
-            : 'Gagal membuat cerita. Periksa koneksi lalu coba lagi.',
+            : generateStoryErrorMessage(error),
       );
     }
   }
@@ -911,6 +911,24 @@ class LearningFlowController extends _$LearningFlowController {
 const String kResearchSessionRefusedMessage =
     'Sesi riset ini tidak dapat dimulai sekarang. Waktunya mungkin sudah habis, atau ada sesi sebelumnya '
     'yang belum selesai. Tanyakan kepada peneliti.';
+
+/// The message shown when Fase 1's story generation fails, worded by cause
+/// so a student isn't told to check a connection that is fine. Each one
+/// sits next to the screen's "Coba lagi" button.
+String generateStoryErrorMessage(Object error) {
+  if (error is AiWorkerException) {
+    if (error.timedOut) return 'Cerita terlalu lama dibuat. Coba lagi.';
+    switch (error.statusCode) {
+      case 502:
+        return 'AI belum berhasil membuat cerita. Coba lagi, atau ganti judulnya.';
+      case 429:
+        return 'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.';
+      case 401:
+        return 'Sesi login berakhir. Keluar, lalu masuk lagi.';
+    }
+  }
+  return 'Gagal membuat cerita. Periksa koneksi lalu coba lagi.';
+}
 
 const String kBareOrFragmentTurnErrorMessage =
     'Tulis kalimat lengkap dalam bahasa Inggris yang menggunakan kata target, bukan hanya kata lepas.';

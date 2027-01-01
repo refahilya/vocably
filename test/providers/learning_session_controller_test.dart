@@ -2132,4 +2132,24 @@ void main() {
       expect(state().turnError, isNull);
     });
   });
+
+  group('generateStoryErrorMessage', () {
+    test('words the message by cause', () {
+      expect(generateStoryErrorMessage(const AiWorkerException('x', timedOut: true)),
+          'Cerita terlalu lama dibuat. Coba lagi.');
+      expect(generateStoryErrorMessage(const AiWorkerException('x', statusCode: 502)),
+          'AI belum berhasil membuat cerita. Coba lagi, atau ganti judulnya.');
+      expect(generateStoryErrorMessage(const AiWorkerException('x', statusCode: 429)),
+          'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.');
+      expect(generateStoryErrorMessage(const AiWorkerException('x', statusCode: 401)),
+          'Sesi login berakhir. Keluar, lalu masuk lagi.');
+    });
+
+    test('keeps the connection hint for network and other failures', () {
+      const generic = 'Gagal membuat cerita. Periksa koneksi lalu coba lagi.';
+      expect(generateStoryErrorMessage(const AiWorkerException('no network')), generic);
+      expect(generateStoryErrorMessage(const AiWorkerException('x', statusCode: 500)), generic);
+      expect(generateStoryErrorMessage(Exception('write failed')), generic);
+    });
+  });
 }

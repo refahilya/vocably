@@ -130,5 +130,24 @@ void main() {
 
       expect(container.read(learningCartProvider), isEmpty);
     });
+
+    test('refuses an 11th word but still allows removing and re-adding', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final cart = container.read(learningCartProvider.notifier);
+
+      for (var i = 0; i < kLearningCartMaxWords; i++) {
+        expect(cart.add(entry('word$i')), isTrue);
+      }
+      expect(cart.add(entry('extra')), isFalse);
+      expect(cart.toggle(entry('extra')), isFalse);
+      expect(container.read(learningCartProvider).length, kLearningCartMaxWords);
+      // A word already in the full cart still counts as "in the cart".
+      expect(cart.add(entry('word0')), isTrue);
+
+      expect(cart.toggle(entry('word0')), isTrue); // removes
+      expect(cart.toggle(entry('extra')), isTrue); // now fits
+      expect(cart.contains('extra'), isTrue);
+    });
   });
 }

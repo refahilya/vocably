@@ -33,6 +33,19 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
   final _titleController = TextEditingController();
   bool _showTranslation = false;
 
+  /// True after Generate was pressed with an empty title, so the field can
+  /// say why nothing happened. Cleared as soon as the student types.
+  bool _titleMissing = false;
+
+  void _generate(LearningFlowController controller) {
+    final title = _titleController.text.trim();
+    if (title.isEmpty) {
+      setState(() => _titleMissing = true);
+      return;
+    }
+    controller.generateStory(prompt: title);
+  }
+
   @override
   void dispose() {
     _titleController.dispose();
@@ -57,21 +70,21 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
         TextField(
           controller: _titleController,
           enabled: !state.isGenerating,
-          decoration: const InputDecoration(
+          onChanged: (_) {
+            if (_titleMissing) setState(() => _titleMissing = false);
+          },
+          decoration: InputDecoration(
             labelText: 'Judul / konteks cerita',
             hintText: 'mis. liburan',
-            prefixIcon: Icon(Icons.edit_outlined),
+            prefixIcon: const Icon(Icons.edit_outlined),
+            errorText: _titleMissing ? 'Tulis judul cerita dulu, mis. liburan.' : null,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
         FilledButton(
           onPressed: state.isGenerating || isStoryLocked
               ? null
-              : () {
-                  final title = _titleController.text.trim();
-                  if (title.isEmpty) return;
-                  controller.generateStory(prompt: title);
-                },
+              : () => _generate(controller),
           child: state.isGenerating
               ? const Row(
                   mainAxisSize: MainAxisSize.min,
@@ -96,11 +109,7 @@ class _StoryReadingScreenState extends ConsumerState<StoryReadingScreen> {
             text: state.generateError!,
             tone: AppTone.error,
             action: TextButton(
-              onPressed: () {
-                final title = _titleController.text.trim();
-                if (title.isEmpty) return;
-                controller.generateStory(prompt: title);
-              },
+              onPressed: () => _generate(controller),
               child: const Text('Coba lagi'),
             ),
           ),
